@@ -10,7 +10,7 @@ function Navbar() {
     <nav className="navbar">
 
         <Link to="/" className="logo">
-          <span className="logo-symbol">/R/</span>
+          <span className="logo-symbol">/ R /</span>
           <span>Regex <span className="gradient-text">Tester</span></span>
         </Link>
 

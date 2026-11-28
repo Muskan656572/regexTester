@@ -15,7 +15,7 @@ function RegexTester() {
   const [error, setError] = useState('');
 
   useEffect(() => {
-    if (incomingPattern !== undefined) {
+    if (incomingPattern) {
       setRegexPattern(incomingPattern);
       setTestString(incomingText);
     }
@@ -23,7 +23,9 @@ function RegexTester() {
 
   const regexTest = () => {
     try {
-      const flags = selectedFlags.join('');
+      const flags = selectedFlags.includes('g')
+        ? selectedFlags.join('')
+        : [...selectedFlags, 'g'].join('');
       const regex = new RegExp(regexPattern, flags);
       const matches = [...testString.matchAll(regex)];
       

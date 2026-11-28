@@ -4,6 +4,7 @@ import Home from './pages/Home'
 import RegexTest from './pages/RegexTest'
 import About from './pages/About'
 import Tips from './pages/Tips'
+import Examples from './pages/Examples'
 const router = createBrowserRouter( [
   {
     path: "/",
@@ -16,6 +17,10 @@ const router = createBrowserRouter( [
   {
     path: "/about",
     element: <About />
+  },
+  {
+    path: '/examples',
+    element: <Examples />
   },
   {
     path: "/regexTest",
