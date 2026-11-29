@@ -1,8 +1,16 @@
 import React from 'react'
-import { Workflow, Trash2, Flag, FileText, Play } from "lucide-react";
+import { Workflow, Trash2, Flag, FileText, Play, Copy } from "lucide-react";
+
 import './RegexTestPanel.css'
 
 function RegexTestPanel(props) {
+  
+
+  const handleCopy = async () => {
+    await navigator.clipboard.writeText(props.regexPattern);
+  
+  }
+
   const toggleFlag= (flag) => {
           if ( props.selectedFlags.includes(flag)) {
             props.setSelectedFlags(props.selectedFlags.filter((item) => item != flag));
@@ -38,6 +46,10 @@ function RegexTestPanel(props) {
             value={props.regexPattern}
             onChange={(e) => props.setRegexPattern(e.target.value)}
           />
+          <button className="copy-regex-btn"
+          onClick={handleCopy}>
+            <Copy size={16} fill="white" />
+          </button>
     
           {/* Flags Section */}
           <div className="section-heading">

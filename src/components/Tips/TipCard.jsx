@@ -2,9 +2,14 @@ import React from 'react'
 import {Copy, Play} from 'lucide-react'
 import './TipCard.css'
 import {useNavigate} from 'react-router-dom'
+
 function TipCard(props) {
   const navigate = useNavigate();
 
+  async function handleCopy() {
+    await navigator.clipboard.writeText(props.tip.pattern);
+
+  }
   function handleClick() {
     navigate('/regexTest', {
       state: {
@@ -28,7 +33,8 @@ function TipCard(props) {
         ))}
       </div>
 
-      <button className="copy-button">
+      <button className="copy-button"
+        onClick={handleCopy}>
         <Copy size={20} className="button-icon" />
         <span className="button-text">Copy</span>
       </button>
