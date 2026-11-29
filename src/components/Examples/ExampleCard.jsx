@@ -1,7 +1,16 @@
 import React from 'react'
+import {useNavigate} from 'react-router-dom'
 import {Copy, Play} from 'lucide-react'
 import './ExampleCard.css'
 function ExampleCard(props) {
+  const navigate = useNavigate();
+  function handleClick() {
+    navigate('/regexTest', {
+      state: {
+        pattern: props.example.pattern
+      }
+    })
+  }
   return (
     <div className="example-card">
       <props.example.icon size={32} className="example-icon" />
@@ -18,6 +27,7 @@ function ExampleCard(props) {
         <span className="button-text">Copy</span>
       </button>
       <button className="try-in-tester"
+      onClick = {handleClick}
         >
         <Play size={20} className="button-icon" />
         <span className="button-text">Try in Tester</span>
