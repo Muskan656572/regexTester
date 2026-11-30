@@ -120,3 +120,118 @@
 }
 
 
+/* Tablet and small laptop */
+@media (min-width: 601px) and (max-width: 1024px) {
+  .tech-stack {
+    width: calc(100% - 50px);
+    margin: 0 25px 25px;
+    padding: 20px;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 20px;
+  }
+
+  .tech-stack-list {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .tech-item {
+    min-width: 0;
+    width: 100%;
+    box-sizing: border-box;
+    padding: 0 8px;
+    gap: 7px;
+    font-size: 12px;
+  }
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+  .tech-stack {
+    width: calc(100% - 30px);
+    margin: 0 15px 20px;
+    padding: 18px 14px;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 18px;
+    border-radius: 16px;
+  }
+
+  .tech-stack-heading {
+    gap: 12px;
+  }
+
+  .stack-icon {
+    width: 27px;
+    height: 27px;
+  }
+
+  .tech-stack-heading h2 {
+    font-size: 21px;
+  }
+
+  .tech-stack-heading p {
+    font-size: 11px;
+  }
+
+  .tech-stack-list {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .tech-item {
+    width: 100%;
+    min-width: 0;
+    height: 50px;
+    padding: 0 7px;
+    box-sizing: border-box;
+    gap: 6px;
+    font-size: 12px;
+  }
+
+  .tech-logo {
+    width: 25px;
+    height: 25px;
+    font-size: 22px;
+    flex-shrink: 0;
+  }
+
+  .vite-logo {
+    font-size: 30px;
+  }
+
+  .js-logo {
+    font-size: 14px;
+  }
+
+  .css-logo {
+    font-size: 18px;
+  }
+}
+
+/* Extra small mobile */
+@media (max-width: 360px) {
+  .tech-stack {
+    width: calc(100% - 20px);
+    margin: 0 10px 18px;
+    padding: 15px 10px;
+  }
+
+  .tech-stack-heading h2 {
+    font-size: 19px;
+  }
+
+  .tech-stack-heading p {
+    font-size: 10px;
+  }
+
+  .tech-item {
+    font-size: 11px;
+    gap: 4px;
+  }
+}

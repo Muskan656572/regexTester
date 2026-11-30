@@ -1,12 +1,13 @@
 import React from 'react'
 import {useState} from "react"
 import TesterPreview from './TesterPreview'
-import {Link} from "react-router-dom"
+import {Link, useNavigate} from "react-router-dom"
 import Card from './Card'
 import './Hero.css'
 function Hero () {
-    
+    const navigate = useNavigate();
   return (
+    
     <section className = "hero">
         <div className="hero-content">
             <span className="hero-title">✨ Powerful Regex Testing Tool</span>
@@ -48,7 +49,8 @@ function Hero () {
             <div className="hero-buttons">
                 
                 <Link to="/regexTest" className="primary-btn" >Start Testing → </Link>
-                <button className="secondary-btn">
+                <button className="secondary-btn"
+                onClick={ () => {navigate('/examples')}}>
                     Explore Examples
                 </button>
             </div>

@@ -100,3 +100,48 @@
   left: 0;
   color: #6366f1;
 }
+/* Mobile Responsive */
+@media (max-width: 600px) {
+  .regex-header {
+    min-height: auto;
+    padding: 30px 20px;
+    flex-direction: column;
+    text-align: center;
+    gap: 25px;
+  }
+
+  .regex-header-content {
+    left: 0;
+    width: 100%;
+  }
+
+  .regex-badge {
+    width: auto;
+    height: auto;
+    padding: 7px 12px;
+  }
+
+  .regex-header h1 {
+    font-size: 38px;
+  }
+
+  .regex-header p {
+    font-size: 13px;
+    line-height: 1.6;
+  }
+
+  .regex-header-art {
+    width: 100%;
+    height: 110px;
+  }
+
+  .code-icon-box {
+    width: 100px;
+    height: 85px;
+  }
+
+  .code-icon-box svg {
+    width: 60px;
+    height: 60px;
+  }
+}

@@ -107,7 +107,7 @@
     font-size: 13px;
     font-weight: 600;
 }
-.copy-button{
+/* .copy-button{
     position: absolute;
     bottom: 8px;
     right: 190px;
@@ -140,4 +140,155 @@
     position: relative;
     top: -4px;
 
+} */
+
+
+
+.copy-button,
+.example-card .try-in-tester {
+  position: absolute;
+  bottom: 12px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 7px;
+  border: 1px solid #49308e;
+  border-radius: 20px;
+  background: #0b0b25;
+  color: #c084fc;
+  height: 40px;
+  padding: 0 10px;
+  box-sizing: border-box;
+  cursor: pointer;
+}
+
+.copy-button {
+  left: 22px;
+  width: calc(40% - 15px);
+}
+
+.example-card .try-in-tester {
+  right: 7px;
+  bottom:7px;
+  width: calc(50% - 15px);
+}
+
+.example-card .button-icon {
+  margin: 0;
+  flex-shrink: 0;
+}
+
+.example-card .button-text {
+  position: static;
+}
+
+
+
+/* Small Tablet: 601px to 768px */
+@media (min-width: 601px) and (max-width: 1400px) {
+  .examples-main {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 15px;
+    padding: 25px 20px;
+  }
+
+  .example-card {
+    
+    padding: 26px;
+    min-height: 245px;
+  }
+
+  .example-card h3 {
+    font-size: 15px;
+    margin-left: 65px;
+  }
+
+  .example-card p {
+    margin-left: 60px;
+    font-size: 11px;
+  }
+
+  .example-card .copy-button,
+  .example-card .try-in-tester {
+    padding: 0 6px;
+  }
+
+  .example-card .button-text {
+    font-size: 11px;
+    margin-bottom:10px;
+  }
+
+  .example-card .button-icon {
+    width: 16px;
+    height: 16px;
+    margin-top:1px;
+  }
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+  .example-card {
+    min-height: 245px;
+    padding: 18px;
+  }
+
+  .example-card h3 {
+    font-size: 16px;
+    margin-left: 65px;
+  }
+
+  .example-card p {
+    margin-left: 65px;
+    font-size: 12px;
+  }
+
+  .example-card > svg {
+    left: 18px;
+    top: 18px;
+    width: 50px;
+    height: 50px;
+  }
+
+  .example-card .example-rules {
+    font-size: 12px;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+  }
+
+  .copy-button {
+    left: 18px;
+    width: calc(40% - 12px);
+  }
+
+  .example-card .try-in-tester {
+    right: 7px;
+    bottom:13px;
+    width: calc(50% - 12px);
+  }
+}
+
+/* Extra small mobile */
+@media (max-width: 300px) {
+  .example-card {
+    padding: 15px;
+    min-height: 250px;
+  }
+
+  .example-card h3 {
+    font-size: 14px;
+  }
+
+  .copy-button {
+    left: 110px;
+    width: calc(45% - 10px);
+    bottom: 10px;
+  }
+  .example-card .button-text {
+    font-size: 11px;
+  }
+
+  .example-card .button-icon {
+    width: 16px;
+    height: 16px;
+  }
 }

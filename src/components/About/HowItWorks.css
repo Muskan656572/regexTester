@@ -141,3 +141,107 @@
     flex-shrink: 0;
 }
 
+/* Tablet and small laptop */
+@media (min-width: 601px) and (max-width: 1024px) {
+  .how-it-works {
+    width: calc(100% - 50px);
+    margin: 0 25px 25px;
+    padding: 18px;
+  }
+
+  .how-heading {
+    gap: 15px;
+    flex-wrap: wrap;
+  }
+
+  .steps-container {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px 16px;
+  }
+
+  .step-card {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .step-arrow {
+    display: none;
+  }
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+  .how-it-works {
+    width: calc(100% - 30px);
+    margin: 0 15px 20px;
+    padding: 16px 12px;
+    min-height: auto;
+    border-radius: 16px;
+  }
+
+  .how-heading {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+    margin-bottom: 25px;
+  }
+
+  .how-title {
+    gap: 8px;
+  }
+
+  .bulb-icon {
+    width: 25px;
+    height: 25px;
+  }
+
+  .how-title h2 {
+    font-size: 21px;
+  }
+
+  .how-badge {
+    font-size: 10px;
+    padding: 6px 10px;
+  }
+
+  .steps-container {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 22px;
+  }
+
+  .step-card {
+    width: 100%;
+    height: 105px;
+  }
+
+  .step-arrow {
+    display: none;
+  }
+
+  .step-card h3 {
+    font-size: 13px;
+  }
+
+  .step-card p {
+    font-size: 11px;
+  }
+}
+
+/* Extra small mobile */
+@media (max-width: 360px) {
+  .how-it-works {
+    width: calc(100% - 20px);
+    margin: 0 10px 18px;
+    padding: 14px 10px;
+  }
+
+  .how-title h2 {
+    font-size: 19px;
+  }
+
+  .how-badge {
+    font-size: 9px;
+  }
+}

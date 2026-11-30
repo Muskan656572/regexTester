@@ -33,7 +33,7 @@ function TipCard(props) {
         ))}
       </div>
 
-      <button className="copy-button"
+      <button className="tip-copy-button"
         onClick={handleCopy}>
         <Copy size={20} className="button-icon" />
         <span className="button-text">Copy</span>

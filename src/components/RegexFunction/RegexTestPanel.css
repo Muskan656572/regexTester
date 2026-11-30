@@ -66,17 +66,28 @@
 .test-string-input:focus {
   border-color: #8b5cf6;
 }
-.copy-regex-btn{
-  margin-left: 700px;
-  margin-top: -33px;
+.pattern-input-wrapper {
+  position: relative;
+  width: 100%;
+}
+
+.pattern-input-wrapper .pattern-input {
+  padding-right: 45px;
+}
+
+.copy-regex-btn {
+  position: absolute;
+  right: 8px;
+  top: 50%;
+  transform: translateY(-50%);
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 6px 12px;
+  padding: 6px;
   background: #211d46;
   border: 1px solid #393078;
-  border-radius: 20px;
-  color: #ffffff;
+  border-radius: 8px;
+  color: white;
   cursor: pointer;
 }
 .section-heading {
@@ -140,4 +151,53 @@
   font-size: 14px;
   font-weight: 600;
   cursor: pointer;
+}
+/* Tablet */
+@media (min-width: 601px) and (max-width: 900px) {
+  .regex-tester {
+    width: 100%;
+    margin: 0;
+    box-sizing: border-box;
+  }
+
+  .flags-container {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+  }
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+  .regex-tester {
+    width: 100%;
+    margin: 0;
+    padding: 12px;
+    box-sizing: border-box;
+  }
+
+  .panel-heading {
+    gap: 8px;
+  }
+
+  .heading-title h3,
+  .section-heading h3 {
+    font-size: 13px;
+  }
+
+  .flags-container {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+  }
+
+  .flag-item {
+    padding: 9px 4px;
+  }
+
+  .flag-item span {
+    font-size: 10px;
+  }
+
+  .test-string-input {
+    min-height: 90px;
+  }
 }

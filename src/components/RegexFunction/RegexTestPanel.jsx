@@ -39,18 +39,19 @@ function RegexTestPanel(props) {
                 </button>
             </div>
              {/* Regex Input */}
-          <input
-            type="text"
-            className="pattern-input"
-            placeholder="Enter your regex pattern..."
-            value={props.regexPattern}
-            onChange={(e) => props.setRegexPattern(e.target.value)}
-          />
-          <button className="copy-regex-btn"
-          onClick={handleCopy}>
-            <Copy size={16} fill="white" />
-          </button>
-    
+          <div className="pattern-input-wrapper">
+            <input
+              type="text"
+              className="pattern-input"
+              placeholder="Enter your regex pattern..."
+              value={props.regexPattern}
+              onChange={(e) => props.setRegexPattern(e.target.value)}
+            />
+            <button className="copy-regex-btn"
+            onClick={handleCopy}>
+              <Copy size={16} fill="white" />
+            </button>
+          </div>
           {/* Flags Section */}
           <div className="section-heading">
             <Flag size={18} />
