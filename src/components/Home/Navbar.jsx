@@ -31,13 +31,7 @@ function Navbar() {
             </NavLink>
         </div>
 
-      <button
-        className="theme-toggle"
-        onClick={() => setDarkMode(!darkMode)}
-        aria-label="Toggle theme"
-      >
-        {darkMode ? <Moon size={21} /> : <Sun size={21} />}
-      </button>
+      
     </nav>
   )
 }
