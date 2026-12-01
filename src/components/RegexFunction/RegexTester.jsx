@@ -22,6 +22,17 @@ function RegexTester() {
   }, [incomingPattern, incomingText]);
 
   const regexTest = () => {
+    if ( !regexPattern.trim() ) {
+      setResults([]);
+      setError('Please enter a regex pattern.');
+      return;
+    }
+
+    if (!testString) {
+      setResults([]);
+      setError('Please enter text to test.');
+      return;
+  }
     try {
       const flags = selectedFlags.includes('g')
         ? selectedFlags.join('')

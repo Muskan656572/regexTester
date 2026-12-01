@@ -15,14 +15,14 @@ function Hero () {
             <h1 className="hero-heading">
                 Regex <span className="hero-heading-highlight">Tester</span>
             </h1>
-            <p className="hero-description">
+            <div className="hero-description">
                 <p className="hero-description-text1">
                     Test, debug and validate your regular
                 </p> 
                 <p className="hero-description-text2">
                     expressions with ease.
                 </p>
-            </p>
+            </div>
 
             <div className= "hero-points">
                 <div className="hero-point1">

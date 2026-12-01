@@ -2,7 +2,7 @@ import React from 'react'
 import { Workflow, Trash2, Flag, FileText, Play, Copy } from "lucide-react";
 
 import './RegexTestPanel.css'
-
+import HighlightedText from './HighlightedText'
 function RegexTestPanel(props) {
   
 
@@ -13,7 +13,7 @@ function RegexTestPanel(props) {
 
   const toggleFlag= (flag) => {
           if ( props.selectedFlags.includes(flag)) {
-            props.setSelectedFlags(props.selectedFlags.filter((item) => item != flag));
+            props.setSelectedFlags(props.selectedFlags.filter((item) => item !== flag));
           }
           else{
             props.setSelectedFlags([...props.selectedFlags, flag]);
@@ -33,6 +33,8 @@ function RegexTestPanel(props) {
                   props.setRegexPattern('');
                   props.setTestString('');
                   props.setSelectedFlags([]);
+                  props.setResults([]);
+                  props.setError('');
                 }}>
                     <Trash2 size={14} />
                     Clear
@@ -45,7 +47,10 @@ function RegexTestPanel(props) {
               className="pattern-input"
               placeholder="Enter your regex pattern..."
               value={props.regexPattern}
-              onChange={(e) => props.setRegexPattern(e.target.value)}
+              onChange={(e) => {props.setRegexPattern(e.target.value);
+                props.setResults([]);
+                props.setError('')
+              }}
             />
             <button className="copy-regex-btn"
             onClick={handleCopy}>
@@ -104,12 +109,24 @@ function RegexTestPanel(props) {
             <h3>Test String</h3>
           </div>
     
-          <textarea
-            className="test-string-input"
-            placeholder="Enter text to test..."
-            value={props.testString}
-            onChange={(e) => props.setTestString(e.target.value)}
-          />
+          <div className="text-highlight-wrapper">
+            <HighlightedText
+              text={props.testString}
+              regexPattern={props.regexPattern}
+              flags={props.selectedFlags}
+            />
+
+            <textarea
+              className="test-string-input"
+              placeholder="Enter text to test..."
+              value={props.testString}
+              onChange={(e) => {
+                props.setTestString(e.target.value);
+                props.setResults([]);
+                props.setError('');
+              }}
+            />
+          </div>
     
           {/* Test Button */}
           <button className="test-regex-btn"

@@ -201,3 +201,39 @@
     min-height: 90px;
   }
 }
+
+/* Highlight Feature */
+.text-highlight-wrapper {
+  position: relative;
+  width: 100%;
+}
+
+.text-highlight-wrapper .highlighted-text {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  min-height: 100%;
+  box-sizing: border-box;
+  padding: 10px 12px;
+  font-family: inherit;
+  font-size: 13px;
+  white-space: pre-wrap;
+  overflow-wrap: break-word;
+  pointer-events: none;
+  color: white;
+}
+
+.text-highlight-wrapper .highlighted-text mark {
+  background: #facc15;
+  color: #11132f;
+  border-radius: 3px;
+}
+
+.text-highlight-wrapper .test-string-input {
+  position: relative;
+  z-index: 1;
+  background: transparent;
+  color: transparent;
+  caret-color: white;
+}

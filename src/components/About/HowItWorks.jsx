@@ -61,7 +61,7 @@ function HowItWorks() {
           const StepIcon = step.icon;
 
           return (
-            <>
+            <React.Fragment key={step.number}>
 
               <div className="step-card">
 
@@ -86,7 +86,7 @@ function HowItWorks() {
                 />
               )}
 
-            </>
+            </React.Fragment>
           );
         })}
 

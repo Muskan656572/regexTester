@@ -22,14 +22,14 @@ function ResultsPanel(props) {
       {props.results.length > 0 && (
       <div className="matches-container">
         {props.results.map((match, index) => (
-          <div className="match-item" key={index}>
+          <div className="match-item" key={`${match.index}-${index}`}>
             <span>Match {index + 1}</span>
             <strong>{match[0]}</strong>
           </div>
         ))}
       </div>
     )}
-      {props.results.length == 0 && !props.error && (  <div className="results-content">
+      {props.results.length === 0 && !props.error && (  <div className="results-content">
 
         <div className="results-illustration">
           <div className="search-lines">
