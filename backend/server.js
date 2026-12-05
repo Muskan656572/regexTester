@@ -1,6 +1,7 @@
 const express = require('express');
 
 const app = express();
+const connectDB = require('./config/db');
 
 const PORT = 5000;
 
@@ -29,6 +30,12 @@ app.post('/api/test', (req, res) => {
 });
 
 
-app.listen(PORT, () => {
-    console.log(`Server is running on port ${PORT}`);
-});
+const startServer = async () => {
+    await connectDB();
+
+    app.listen(PORT, () => {
+        console.log(`Server is running on port ${PORT}`);
+    });
+};
+
+startServer();
