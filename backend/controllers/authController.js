@@ -1,5 +1,6 @@
 const User = require('../models/user');
 const bcrypt = require('bcrypt');
+const jwt = require('jsonwebtoken');
 
 // Signup Controller
 const signup = async (req, res) => {
@@ -53,4 +54,63 @@ const signup = async (req, res) => {
     }
 };
 
-module.exports = { signup };
+// Login Controller
+const login = async (req, res) => {
+    try {
+        const { email, password } = req.body;
+
+        // Check required fields
+        if (!email || !password) {
+            return res.status(400).json({
+                message: 'Please enter email and password!'
+            });
+        }
+        
+        // Find user by email
+        const user = await User.findOne({ email });
+
+        if (!user) {
+            return res.status(400).json({
+                message: 'Invalid email or password!'
+            });
+        }
+        
+        // Compare password
+        const isPasswordValid = await bcrypt.compare(
+            password,
+            user.password
+        );
+
+        if (!isPasswordValid) {
+            return res.status(400).json({
+                message: 'Invalid email or password!'
+            });
+        }
+
+        // Generate JWT Token
+        const token = jwt.sign(
+            { userId: user._id },
+            process.env.JWT_SECRET,
+            { expiresIn: '1d' }
+        );
+
+        // Send response
+        return res.status(200).json({
+            message: 'Login successful!',
+            token,
+            user: {
+                id: user._id,
+                name: user.name,
+                email: user.email
+            }
+        });
+    } catch (error) {
+            return res.status(500).json({
+                message: 'Server error',
+                error: error.message
+            });
+        }
+    
+};
+
+module.exports = { signup, login };
