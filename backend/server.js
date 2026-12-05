@@ -1,11 +1,15 @@
 const express = require('express');
-
+const authRoutes = require('./routes/authRoutes');
 const app = express();
+app.use(express.json());
+
 const connectDB = require('./config/db');
 
+
+app.use('/api/auth', authRoutes);
 const PORT = 5000;
 
-app.use(express.json());
+
 
 app.get('/', (req, res) => {
     res.send('Regex Tester Backend is Running!');
