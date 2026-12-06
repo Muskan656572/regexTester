@@ -1,5 +1,6 @@
 const express = require('express');
 const authRoutes = require('./routes/authRoutes');
+const protectedRoutes = require('./routes/protectedRoutes');
 const app = express();
 app.use(express.json());
 
@@ -7,6 +8,7 @@ const connectDB = require('./config/db');
 
 
 app.use('/api/auth', authRoutes);
+app.use('/api/protected', protectedRoutes);
 const PORT = 5000;
 
 
