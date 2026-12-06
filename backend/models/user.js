@@ -12,7 +12,16 @@ const userSchema = new Schema({
     password: {
         type: String,
         required: true
+    },
+    resetPasswordToken: {
+        type: String,
+        default: null
+    },
+    resetPasswordExpire: {
+        type: Date,
+        default: null
     }
+
 });
 
 module.exports = model('User', userSchema);
