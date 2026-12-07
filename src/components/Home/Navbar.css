@@ -38,7 +38,7 @@
 .nav-links {
   display: flex;
   align-items: center;
-  gap: 40px;
+  gap: 42px;
   position: absolute;
   left: 55%;
   transform: translateX(-50%);
@@ -62,7 +62,23 @@
   box-shadow: 0 0 20px #7525dc55;
 }
 
+.logout-btn {
+  padding: 10px 18px;
+  border: none;
+  border-radius: 8px;
+  background: linear-gradient(110deg, #7019d9, #4220a7);
+  color: white;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.3s;
+  margin-left: auto;
+}
 
+.logout-btn:hover {
+  box-shadow: 0 0 20px #7525dc77;
+  transform: translateY(-2px);
+}
 
 @media (max-width: 480px) {
   .navbar {

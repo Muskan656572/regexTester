@@ -2,10 +2,17 @@ import React from 'react'
 import './Navbar.css'
 import { useState } from 'react'
 import { Home, Info, Code2, Lightbulb, Moon,Sun } from 'lucide-react'
-import { Link, NavLink } from 'react-router-dom'
+import { Link, NavLink, useNavigate } from 'react-router-dom'
 function Navbar() {
 
-    const [darkMode, setDarkMode] = useState(true)
+    const [darkMode, setDarkMode] = useState(true);
+    const navigate = useNavigate();
+    const handleLogout = () => {
+      localStorage.removeItem('token');
+      localStorage.removeItem('user');
+
+      navigate('/login');
+    };
   return (
     <nav className="navbar">
 
@@ -29,6 +36,10 @@ function Navbar() {
             <NavLink to="/tips" className="nav-link">
             <Lightbulb size={20} /> Tips
             </NavLink>
+
+            <button className="logout-btn" onClick={handleLogout}>
+              Logout
+            </button>
         </div>
 
       
