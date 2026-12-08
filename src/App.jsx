@@ -2,11 +2,14 @@ import {createBrowserRouter, RouterProvider} from "react-router-dom"
 import './App.css'
 import Home from './pages/Home'
 import Signup from './pages/Signup'
+import ForgotPassword from './pages/ForgotPassword'
+import ResetPassword from './pages/ResetPassword'
 import Login from './pages/Login'
 import RegexTest from './pages/RegexTest'
 import About from './pages/About'
 import Tips from './pages/Tips'
 import Examples from './pages/Examples'
+import ProtectedRoute from './ProtectedRoute/ProtectedRoute'
 const router = createBrowserRouter( [
   {
     path: "/signup",
@@ -17,28 +20,56 @@ const router = createBrowserRouter( [
     element: <Login />
   },
   {
+    path: "/forgot-password",
+    element: <ForgotPassword />
+  },
+  {
+    path: "/reset-password/:token",
+    element: <ResetPassword />
+  },
+  {
     path: "/",
-    element: <Home />
+    element: <Signup />
   },
   {
     path: "/home",
-    element: <Home />
+    element: (
+      <ProtectedRoute>
+        <Home />
+      </ProtectedRoute>
+    )
   },
   {
     path: "/about",
-    element: <About />
+    element: (
+      <ProtectedRoute>
+        <About />
+      </ProtectedRoute>
+    )
   },
   {
     path: '/examples',
-    element: <Examples />
+    element: (
+      <ProtectedRoute>
+        <Examples />
+      </ProtectedRoute>
+    )
   },
   {
     path: "/regexTest",
-    element: <RegexTest/>
+    element: (
+      <ProtectedRoute>
+        <RegexTest />
+      </ProtectedRoute>
+    )
   },
   {
     path: "/tips",
-    element: <Tips/>
+    element: (
+      <ProtectedRoute>
+        <Tips />
+      </ProtectedRoute>
+    )
   }
   
 
