@@ -2,6 +2,7 @@ const express = require('express');
 const cors = require('cors');
 const authRoutes = require('./routes/authRoutes');
 const protectedRoutes = require('./routes/protectedRoutes');
+const patternRoutes = require('./routes/patternRoutes');
 const app = express();
 app.use(express.json());
 app.use(cors());
@@ -11,6 +12,7 @@ const connectDB = require('./config/db');
 
 app.use('/api/auth', authRoutes);
 app.use('/api/protected', protectedRoutes);
+app.use('/api/patterns', patternRoutes);
 const PORT = 5000;
 
 
