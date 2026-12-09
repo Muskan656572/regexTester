@@ -3,6 +3,8 @@ const bcrypt = require('bcrypt');
 const jwt = require('jsonwebtoken');
 const crypto = require('crypto');
 const transporter = require('../config/email');
+const Pattern = require('../models/pattern');
+const mongoose = require('mongoose');
 
 // Signup Controller
 const signup = async (req, res) => {
@@ -236,4 +238,69 @@ const resetPassword = async (req, res) => {
     }
 };
 
-module.exports = { signup, login, forgotPassword, resetPassword };
+
+// Delete Account Controller
+const deleteAccount = async (req, res) => {
+    let session;
+
+    try {
+        session = await mongoose.startSession();
+        const { password } = req.body;
+
+        if (!password) {
+            return res.status(400).json({
+                message: 'Please enter your password to delete account!'
+            });
+        }
+
+        const user = await User.findById(req.user.userId).session(session);
+
+        if (!user) {
+            return res.status(404).json({
+                message: 'User not found!'
+            });
+        }
+
+        // Verify password
+        const isPasswordValid = await bcrypt.compare(
+            password,
+            user.password
+        );
+
+        if (!isPasswordValid) {
+            return res.status(400).json({
+                message: 'Incorrect password!'
+            });
+        }
+
+        // Delete user and saved patterns together
+        await session.withTransaction(async () => {
+            await Pattern.deleteMany({
+                user: user._id
+            }).session(session);
+
+            await User.deleteOne({
+                _id: user._id
+            }).session(session);
+        });
+
+        return res.status(200).json({
+            message: 'Account and all saved patterns deleted successfully!'
+        });
+
+    } catch (error) {
+        console.error('Delete Account Error:', error);
+
+        return res.status(500).json({
+            message: 'Unable to delete account. Please try again!'
+        });
+
+    } finally {
+        if (session) {
+            await session.endSession();
+        }
+    }
+
+};
+
+module.exports = { signup, login, forgotPassword, resetPassword, deleteAccount };

@@ -20,6 +20,7 @@
 }
 
 .logo {
+  
   display: flex;
   align-items: center;
   gap: 20px;
@@ -86,7 +87,163 @@
     gap: 8px;
     padding: 15px 18px;
 }
+/* Profile Dropdown */
+.profile-dropdown {
+    position: relative;
+}
 
+.profile-btn {
+    background: transparent;
+    border: 1px solid #8735ed;
+    color: #ffffff;
+    padding: 11px 18px;
+    border-radius: 25px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.profile-btn:hover {
+    background: rgba(135, 53, 237, 0.15);
+    box-shadow: 0 0 12px rgba(135, 53, 237, 0.25);
+}
+
+.dropdown-menu {
+    position: absolute;
+    top: calc(100% + 12px);
+    right: 0;
+    width: 170px;
+    background: #151a33;
+    border: 1px solid #30365a;
+    border-radius: 12px;
+    padding: 8px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.35);
+    z-index: 1000;
+}
+
+.dropdown-menu button {
+    width: 100%;
+    padding: 11px 12px;
+    background: transparent;
+    border: none;
+    border-radius: 7px;
+    color: #d3d5e8;
+    text-align: left;
+    font-size: 14px;
+    cursor: pointer;
+    transition: background 0.3s ease;
+}
+
+.dropdown-menu button:hover {
+    background: rgba(135, 53, 237, 0.2);
+    color: #ffffff;
+}
+
+/* Delete Account Modal */
+
+.delete-modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.75);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 2000;
+    padding: 20px;
+}
+
+.delete-modal {
+    width: 100%;
+    max-width: 420px;
+    padding: 30px;
+    background: #151a33;
+    border: 1px solid #8735ed;
+    border-radius: 16px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+}
+
+.delete-modal h2 {
+    color: #ffffff;
+    font-size: 24px;
+    margin-bottom: 14px;
+}
+
+.delete-modal p {
+    color: #b9bfd8;
+    font-size: 14px;
+    line-height: 1.6;
+    margin-bottom: 20px;
+}
+
+.delete-modal input {
+    width: 100%;
+    padding: 13px;
+    background: #090d20;
+    color: #ffffff;
+    border: 1px solid #30365a;
+    border-radius: 8px;
+    font-size: 14px;
+    outline: none;
+    margin-bottom: 22px;
+}
+
+.delete-modal input:focus {
+    border-color: #8735ed;
+    box-shadow: 0 0 0 3px rgba(135, 53, 237, 0.15);
+}
+
+.delete-modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+}
+
+.delete-modal-actions button {
+    padding: 11px 18px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.delete-modal-actions button:first-child {
+    background: transparent;
+    border: 1px solid #526080;
+    color: #ffffff;
+}
+
+.delete-modal-actions button:first-child:hover {
+    background: #30365a;
+}
+
+.confirm-delete-btn {
+    background: #dc3545;
+    border: none;
+    color: #ffffff;
+}
+
+.confirm-delete-btn:hover {
+    background: #b92535;
+}
+/* Delete Account Dropdown Button */
+.dropdown-menu .delete-account-btn {
+    color: #ff6b75;
+}
+
+.dropdown-menu .delete-account-btn:hover {
+    background: rgba(220, 53, 69, 0.15);
+    color: #ff4757;
+}
+/* Delete Account Error */
+.delete-error {
+    color: #ff6b75;
+    font-size: 13px;
+    margin-top: -12px;
+    margin-bottom: 18px;
+    line-height: 1.5;
+}
 @media (max-width: 480px) {
   .navbar {
     padding: 10px 12px;

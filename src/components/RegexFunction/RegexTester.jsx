@@ -5,10 +5,11 @@ import RegexTestPanel from './RegexTestPanel'
 import ResultPanel from './ResultPanel'
 import {useLocation} from 'react-router-dom'
 function RegexTester() {
+  const EMPTY_FLAGS = [];
   const location = useLocation();
   const incomingPattern = location.state?.pattern || '';
   const incomingText = location.state?.sampleText || '';
-  const incomingFlags = location.state?.flags || [];
+  const incomingFlags = location.state?.flags || EMPTY_FLAGS;
   const incomingName = location.state?.name || '';
   const incomingDescription = location.state?.description || '';
   const [regexPattern, setRegexPattern] = useState('');
@@ -18,16 +19,19 @@ function RegexTester() {
   const [error, setError] = useState('');
   const [patternName, setPatternName] = useState('');
   const [patternDescription, setPatternDescription] = useState('');
+  
 
   useEffect(() => {
-    if (incomingPattern) {
-      setRegexPattern(incomingPattern);
-      setTestString(incomingText);
-      setSelectedFlags(incomingFlags);
-      setPatternName(incomingName);
-      setPatternDescription(incomingDescription);
+    const state = location.state || {};
+
+    if (state.pattern) {
+        setRegexPattern(state.pattern);
+        setTestString(state.sampleText || '');
+        setSelectedFlags(state.flags || []);
+        setPatternName(state.name || '');
+        setPatternDescription(state.description || '');
     }
-  }, [incomingPattern, incomingText, incomingFlags, incomingName, incomingDescription]);
+}, [location.key]);
 
   const regexTest = () => {
     if ( !regexPattern.trim() ) {

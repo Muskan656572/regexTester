@@ -1,8 +1,9 @@
 import React from 'react'
 import { useState } from 'react'
 import './Signup.css'
-import { Link } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
 function Signup() {
+    const navigate = useNavigate();
     const [name, setName] = useState('');
     const [email, setEmail] = useState('');
     const [password, setPassword] = useState('');
@@ -44,6 +45,8 @@ function Signup() {
         if (response.ok) {
             setMessage(data.message);
             setMessageType('success');
+            
+            
         } else {
             setMessage(data.message);
             setMessageType('error');
@@ -61,6 +64,7 @@ function Signup() {
             {message && (
                 <div className={`signup-message ${messageType}`}>
                     {message}
+                    
                 </div>
             )}
 
