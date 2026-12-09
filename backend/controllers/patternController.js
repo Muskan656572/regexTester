@@ -3,7 +3,7 @@ const Pattern = require('../models/pattern');
 
 const createPattern = async (req, res) => {
     try {
-        const { name, regex, description, testString } = req.body;
+        const { name, regex, description, testString, flags } = req.body;
 
         if (!name || !regex) {
             return res.status(400).json({
@@ -16,7 +16,8 @@ const createPattern = async (req, res) => {
             name,
             regex,
             description,
-            testString
+            testString,
+            flags: flags || []
         });
 
         return res.status(201).json({
@@ -80,7 +81,7 @@ const deletePattern = async (req, res) => {
 
 const updatePattern = async (req, res) => {
     try {
-        const { name, regex, description, testString } = req.body;
+        const { name, regex, description, testString, flags } = req.body;
 
         const pattern = await Pattern.findOneAndUpdate(
             {
@@ -91,7 +92,8 @@ const updatePattern = async (req, res) => {
                 name,
                 regex,
                 description,
-                testString
+                testString,
+                flags: flags || []
             },
             {
                 new: true,  // Return the updated document

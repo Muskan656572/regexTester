@@ -9,6 +9,7 @@ import RegexTest from './pages/RegexTest'
 import About from './pages/About'
 import Tips from './pages/Tips'
 import Examples from './pages/Examples'
+import SavedPatterns from './pages/SavedPatterns'
 import ProtectedRoute from './ProtectedRoute/ProtectedRoute'
 const router = createBrowserRouter( [
   {
@@ -68,6 +69,14 @@ const router = createBrowserRouter( [
     element: (
       <ProtectedRoute>
         <Tips />
+      </ProtectedRoute>
+    )
+  },
+  {
+    path: "/saved-patterns",
+    element: (
+      <ProtectedRoute>
+        <SavedPatterns />
       </ProtectedRoute>
     )
   }

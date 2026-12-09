@@ -152,6 +152,73 @@
   font-weight: 600;
   cursor: pointer;
 }
+
+/* Save Pattern Details */
+.save-pattern-details {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    margin-bottom: 22px;
+}
+
+.save-pattern-details input,
+.save-pattern-details textarea {
+    width: 100%;
+    padding: 14px 16px;
+    background: #090d20;
+    color: #ffffff;
+    border: 1px solid #30365a;
+    border-radius: 10px;
+    font-size: 14px;
+    font-family: inherit;
+    outline: none;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.save-pattern-details textarea {
+    min-height: 90px;
+    resize: vertical;
+}
+
+.save-pattern-details input:focus,
+.save-pattern-details textarea:focus {
+    border-color: #8735ed;
+    box-shadow: 0 0 0 3px rgba(135, 53, 237, 0.15);
+}
+
+.save-pattern-details input::placeholder,
+.save-pattern-details textarea::placeholder {
+    color: #858ba8;
+}
+
+/* Save Pattern Button */
+.save-pattern-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    width: 100%;
+    padding: 13px 20px;
+    margin-top: 12px;
+    background: linear-gradient(90deg, #8b35e8, #5267ff);
+    color: #ffffff;
+    border: none;
+    border-radius: 10px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.save-pattern-btn:hover {
+    background: linear-gradient(90deg, #7025c5, #3e50db);
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(112, 53, 232, 0.3);
+}
+
+.save-pattern-btn:active {
+    transform: translateY(0);
+}
 /* Tablet */
 @media (min-width: 601px) and (max-width: 900px) {
   .regex-tester {

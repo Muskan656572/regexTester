@@ -1,5 +1,5 @@
 import React from 'react'
-import { Workflow, Trash2, Flag, FileText, Play, Copy } from "lucide-react";
+import { Workflow, Trash2, Flag, FileText, Play, Copy, Save } from "lucide-react";
 
 import './RegexTestPanel.css'
 import HighlightedText from './HighlightedText'
@@ -35,6 +35,8 @@ function RegexTestPanel(props) {
                   props.setSelectedFlags([]);
                   props.setResults([]);
                   props.setError('');
+                  props.setPatternName('');
+                  props.setPatternDescription('');
                 }}>
                     <Trash2 size={14} />
                     Clear
@@ -127,12 +129,38 @@ function RegexTestPanel(props) {
               }}
             />
           </div>
+
+          {/* Save Pattern Details */}
+          <div className="section-heading">
+            <Save size={18} />
+            <h3>Save Pattern Details</h3>
+          </div>
+
+          <div className="save-pattern-details">
+            <input
+              type="text"
+              placeholder="Enter pattern name..."
+              value={props.patternName}
+              onChange={(e) => props.setPatternName(e.target.value)}
+            />
+
+            <textarea
+              placeholder="Enter pattern description..."
+              value={props.patternDescription}
+              onChange={(e) => props.setPatternDescription(e.target.value)}
+            />
+          </div>
     
           {/* Test Button */}
           <button className="test-regex-btn"
           onClick={props.testRegex}>
             <Play size={16} fill="white" />
             Test Regex
+          </button>
+
+          <button className="save-pattern-btn" onClick={props.savePattern}>
+            <Save size={16} />
+            Save Pattern
           </button>
     
     

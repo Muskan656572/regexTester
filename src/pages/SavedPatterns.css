@@ -1,0 +1,182 @@
+
+.saved-patterns-page {
+    min-height: 100vh;
+    padding: 5px 6%;
+    background: #080b1c;
+    color: #f8f9ff;
+}
+
+.saved-patterns-page h1 {
+    font-size: 36px;
+    font-weight: 700;
+    text-align: center;
+    margin-top: 40px;
+    margin-bottom: 60px;
+    background: linear-gradient(90deg, #a020f0, #5267ff);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.patterns-list {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    
+
+    gap: 24px;
+}
+
+.pattern-card {
+    background: #151a33;
+    border: 1px solid #30365a;
+    border-radius: 16px;
+    padding: 24px;
+    transition: transform 0.3s ease, border-color 0.3s ease;
+}
+
+.pattern-card:hover {
+    transform: translateY(-5px);
+    border-color: #8735ed;
+}
+
+.pattern-card h3 {
+    color: #ffffff;
+    font-size: 21px;
+    margin-bottom: 12px;
+}
+
+.pattern-card p {
+    color: #b9bfd8;
+    font-size: 15px;
+    line-height: 1.6;
+    margin-bottom: 14px;
+    overflow-wrap: anywhere;
+}
+
+.pattern-card code {
+    display: block;
+    background: #090d20;
+    color: #b78aff;
+    padding: 14px;
+    border-radius: 9px;
+    border: 1px solid #30365a;
+    font-size: 14px;
+    overflow-wrap: anywhere;
+    margin-bottom: 14px;
+}
+
+.saved-patterns-page > p {
+    text-align: center;
+    color: #b9bfd8;
+    font-size: 16px;
+}
+
+.delete-pattern-btn {
+    background: linear-gradient(90deg, #8b35e8, #5267ff);
+    color: white;
+    border: none;
+    padding: 10px 22px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.delete-pattern-btn:hover {
+    background: linear-gradient(90deg, #7025c5, #3e50db);
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(112, 53, 232, 0.3);
+}
+
+.delete-pattern-btn:active {
+    transform: translateY(0);
+}
+.edit-pattern-form {
+    max-width: 650px;
+    margin: 0 auto 35px;
+    padding: 25px;
+    background: #151a33;
+    border: 1px solid #30365a;
+    border-radius: 16px;
+}
+
+.edit-pattern-form h2 {
+    color: #ffffff;
+    margin-bottom: 20px;
+}
+
+.edit-pattern-form input,
+.edit-pattern-form textarea {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 15px;
+    background: #090d20;
+    color: #ffffff;
+    border: 1px solid #30365a;
+    border-radius: 8px;
+    font-size: 14px;
+}
+
+.edit-pattern-form button {
+    padding: 10px 20px;
+    margin-right: 10px;
+    border: none;
+    border-radius: 8px;
+    background: linear-gradient(90deg, #8b35e8, #5267ff);
+    color: white;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.edit-pattern-form button:hover {
+    opacity: 0.85;
+}
+
+.edit-pattern-btn {
+    background: transparent;
+    color: #b78aff;
+    border: 1px solid #8735ed;
+    padding: 10px 22px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    margin-right: 10px;
+    transition: all 0.3s ease;
+}
+
+.edit-pattern-btn:hover {
+    background: #8735ed;
+    color: white;
+    transform: translateY(-2px);
+}
+
+.edit-pattern-btn:active {
+    transform: translateY(0);
+}
+
+.use-pattern-btn {
+    background: linear-gradient(90deg, #5267ff, #8735ed);
+    color: white;
+    border: none;
+    padding: 10px 22px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    margin-left: 10px;
+    margin-right: 10px;
+    transition: all 0.3s ease;
+}
+
+.use-pattern-btn:hover {
+    background: linear-gradient(90deg, #3e50db, #7025c5);
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(112, 53, 232, 0.3);
+}
+
+.use-pattern-btn:active {
+    transform: translateY(0);
+}

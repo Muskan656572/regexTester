@@ -11,6 +11,10 @@ const patternSchema = new Schema({
         required: true,
         trim: true
     },
+    flags: {
+        type: [String],
+        default: []
+    },
     regex: {
         type: String,
         required: true,

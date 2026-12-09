@@ -8,18 +8,26 @@ function RegexTester() {
   const location = useLocation();
   const incomingPattern = location.state?.pattern || '';
   const incomingText = location.state?.sampleText || '';
+  const incomingFlags = location.state?.flags || [];
+  const incomingName = location.state?.name || '';
+  const incomingDescription = location.state?.description || '';
   const [regexPattern, setRegexPattern] = useState('');
   const [testString, setTestString] = useState('');
   const [selectedFlags, setSelectedFlags] = useState([]);
   const [results, setResults] = useState([]);
   const [error, setError] = useState('');
+  const [patternName, setPatternName] = useState('');
+  const [patternDescription, setPatternDescription] = useState('');
 
   useEffect(() => {
     if (incomingPattern) {
       setRegexPattern(incomingPattern);
       setTestString(incomingText);
+      setSelectedFlags(incomingFlags);
+      setPatternName(incomingName);
+      setPatternDescription(incomingDescription);
     }
-  }, [incomingPattern, incomingText]);
+  }, [incomingPattern, incomingText, incomingFlags, incomingName, incomingDescription]);
 
   const regexTest = () => {
     if ( !regexPattern.trim() ) {
@@ -49,6 +57,48 @@ function RegexTester() {
       setError(err.message);
     }
   }
+
+
+  const savePattern = async () => {
+    
+    if (!patternName.trim() || !regexPattern.trim()) {
+      alert('Pattern name and Regex are required!');
+      return;
+    }
+
+    try {
+      const token = localStorage.getItem('token');
+
+      const response = await fetch('http://localhost:5000/api/patterns', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: `Bearer ${token}`
+        },
+        body: JSON.stringify({
+          name: patternName,
+          regex: regexPattern,
+          description: patternDescription,
+          testString: testString,
+          flags: selectedFlags
+        })
+      });
+
+      const data = await response.json();
+
+      if (response.ok) {
+        alert('Pattern saved successfully!');
+        setPatternName('');
+        setPatternDescription('');
+      } else {
+        alert(data.message || 'Failed to save pattern');
+      }
+
+    } catch (error) {
+      console.error('Save Pattern Error:', error);
+      alert('Something went wrong. Please try again!');
+    }
+  };
   return (
     <div className = "regex-workspace">
       <RegexTestPanel 
@@ -63,6 +113,11 @@ function RegexTester() {
         error={error}
         setError={setError}
         testRegex={regexTest}
+        patternName={patternName}
+        setPatternName={setPatternName}
+        patternDescription={patternDescription}
+        setPatternDescription={setPatternDescription}
+        savePattern={savePattern}
       />
       <ResultPanel
         results={results}

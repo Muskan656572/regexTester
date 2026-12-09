@@ -1,7 +1,7 @@
 import React from 'react'
 import './Navbar.css'
 import { useState } from 'react'
-import { Home, Info, Code2, Lightbulb, Moon,Sun } from 'lucide-react'
+import { Home, Info, Code2, Lightbulb, Moon,Sun, Bookmark } from 'lucide-react'
 import { Link, NavLink, useNavigate } from 'react-router-dom'
 function Navbar() {
 
@@ -30,11 +30,15 @@ function Navbar() {
             </NavLink>
 
             <NavLink to="/examples" className="nav-link">
-            <Code2 size={20} /> Examples
+              <Code2 size={20} /> Examples
             </NavLink>
 
             <NavLink to="/tips" className="nav-link">
-            <Lightbulb size={20} /> Tips
+              <Lightbulb size={20} /> Tips
+            </NavLink>
+
+            <NavLink to="/saved-patterns" className="nav-link saved-pattern-link">
+                <Bookmark size={19} /> Saved Patterns
             </NavLink>
 
             <button className="logout-btn" onClick={handleLogout}>
