@@ -20,7 +20,15 @@ const userSchema = new Schema({
     resetPasswordExpire: {
         type: Date,
         default: null
-    }
+    },
+    passwordChangedAt: {
+    type: Date,
+    default: null
+    },
+    resetPasswordToken: {
+    type: String,
+    default: null
+},
 
 });
 

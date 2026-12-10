@@ -7,7 +7,7 @@ const Pattern = require('../models/pattern');
 const mongoose = require('mongoose');
 
 // Signup Controller
-const signup = async (req, res) => {
+const signup = async (req, res, next) => {
     try {
         const { name, email, password } = req.body;
 
@@ -15,6 +15,31 @@ const signup = async (req, res) => {
         if (!name || !email || !password) {
             return res.status(400).json({
                 message: 'Please fill all fields!'
+            });
+        }
+
+        if (typeof password !== 'string') {
+            return res.status(400).json({
+                message: 'Invalid password format!'
+            });
+        }
+        const normalizedName = name.trim();
+
+        if (normalizedName.length < 2) {
+            return res.status(400).json({
+                message: 'Name must be at least 2 characters long!'
+            });
+        }
+
+        // Normalize email
+        const normalizedEmail = email.trim().toLowerCase();
+
+        // Validate email format
+        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+        if (!emailRegex.test(normalizedEmail)) {
+            return res.status(400).json({
+                message: 'Please enter a valid email address!'
             });
         }
 
@@ -26,7 +51,10 @@ const signup = async (req, res) => {
         }
 
         // Check if user already exists
-        const existingUser = await User.findOne({ email });
+        const existingUser = await User.findOne({ 
+            name: normalizedName,
+            email: normalizedEmail
+        });
 
         if (existingUser) {
             return res.status(400).json({
@@ -51,34 +79,37 @@ const signup = async (req, res) => {
         });
 
     } catch (error) {
-        return res.status(500).json({
-            message: 'Server error',
-            error: error.message
-        });
+        next(error); // Pass the error to the error handling middleware
     }
 };
 
 // Login Controller
-const login = async (req, res) => {
+const login = async (req, res, next) => {
     try {
         const { email, password } = req.body;
+        const normalizedEmail = email?.trim().toLowerCase();
 
         // Check required fields
-        if (!email || !password) {
+        if (!normalizedEmail || !password) {
             return res.status(400).json({
                 message: 'Please enter email and password!'
             });
         }
         
         // Find user by email
-        const user = await User.findOne({ email });
+        const user = await User.findOne({ email: normalizedEmail });
 
         if (!user) {
             return res.status(400).json({
                 message: 'Invalid email or password!'
             });
         }
-        
+        if (typeof password !== 'string') {
+            return res.status(400).json({
+                message: 'Invalid password format!'
+            });
+        }
+
         // Compare password
         const isPasswordValid = await bcrypt.compare(
             password,
@@ -109,33 +140,30 @@ const login = async (req, res) => {
             }
         });
     } catch (error) {
-            return res.status(500).json({
-                message: 'Server error',
-                error: error.message
-            });
+        next(error); // Pass the error to the error handling middleware
         }
     
 };
 
 
 
-const forgotPassword = async (req, res) => {
+const forgotPassword = async (req, res, next) => {
     try {
         const { email } = req.body;
-
+        const normalizedEmail = email?.trim().toLowerCase();
         // Check if email is provided
-        if (!email) {
+        if (!normalizedEmail) {
             return res.status(400).json({
                 message: 'Please enter your email!'
             });
         }
 
         // Find user by email
-        const user = await User.findOne({ email });
+        const user = await User.findOne({ email: normalizedEmail });
 
         if (!user) {
             return res.status(404).json({
-                message: 'User not found!'
+                message: 'If an account exists with this email, a password reset link will be sent.'
             });
         }
 
@@ -158,34 +186,46 @@ const forgotPassword = async (req, res) => {
 
         const resetUrl = `${process.env.FRONTEND_URL}/reset-password/${resetToken}`;
 
-        await transporter.sendMail({
-            from: process.env.EMAIL_USER,
-            to: user.email,
-            subject: 'Regex Tester - Password Reset',
-            html: `
-                <h2>Password Reset Request</h2>
-                <p>You requested to reset your password.</p>
-                <p>Click the link below to reset your password:</p>
-                <a href="${resetUrl}">Reset Password</a>
-                <p>This link will expire in 15 minutes.</p>
-            `
-        });
+        try {
+            await transporter.sendMail({
+                from: process.env.EMAIL_USER,
+                to: user.email,
+                subject: 'Regex Tester - Password Reset',
+                html: `
+                    <h2>Password Reset Request</h2>
+                    <p>You requested to reset your password.</p>
+                    <p>Click the link below to reset your password:</p>
+                    <a href="${resetUrl}">Reset Password</a>
+                    <p>This link will expire in 15 minutes.</p>
+                `
+            });
+
+        } catch (emailError) {
+            // Clear reset token if email sending fails
+            user.resetPasswordToken = null;
+            user.resetPasswordExpire = null;
+
+            await user.save();
+
+            console.error('Password Reset Email Error:', emailError);
+
+            return res.status(500).json({
+                message: 'Unable to send password reset email. Please try again later.'
+            });
+        }
 
         return res.status(200).json({
-            message: 'Password reset link sent to your email!'
+            message: 'If an account exists with this email, a password reset link will be sent.'
         });
 
 
 
     } catch (error) {
-        return res.status(500).json({
-            message: 'Server error',
-            error: error.message
-        });
+        next(error); // Pass the error to the error handling middleware
     }
 };
 
-const resetPassword = async (req, res) => {
+const resetPassword = async (req, res, next) => {
     try {
         const { token, newPassword } = req.body;
         if (!token || !newPassword) {
@@ -219,6 +259,7 @@ const resetPassword = async (req, res) => {
         const hashedPassword = await bcrypt.hash(newPassword, 10);
 
         user.password = hashedPassword;
+        user.passwordChangedAt = Date.now();
 
         user.resetPasswordToken = null;
         user.resetPasswordExpire = null;
@@ -231,16 +272,13 @@ const resetPassword = async (req, res) => {
 
 
     } catch (error) {
-        return res.status(500).json({
-            message: 'Server error',
-            error: error.message
-        });
+        next(error); // Pass the error to the error handling middleware
     }
 };
 
 
 // Delete Account Controller
-const deleteAccount = async (req, res) => {
+const deleteAccount = async (req, res, next) => {
     let session;
 
     try {
@@ -291,9 +329,7 @@ const deleteAccount = async (req, res) => {
     } catch (error) {
         console.error('Delete Account Error:', error);
 
-        return res.status(500).json({
-            message: 'Unable to delete account. Please try again!'
-        });
+        next(error); // Pass the error to the error handling middleware
 
     } finally {
         if (session) {

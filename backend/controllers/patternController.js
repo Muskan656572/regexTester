@@ -1,7 +1,7 @@
  
 const Pattern = require('../models/pattern');
 
-const createPattern = async (req, res) => {
+const createPattern = async (req, res, next) => {
     try {
         const { name, regex, description, testString, flags } = req.body;
 
@@ -26,16 +26,13 @@ const createPattern = async (req, res) => {
         });
 
     } catch (error) {
-        return res.status(500).json({
-            message: 'Server error',
-            error: error.message
-        });
+        next(error); // Pass the error to the error handling middleware
     }
 };
 
 
 
-const getPatterns = async (req, res) => {
+const getPatterns = async (req, res, next) => {
     try {
         const patterns = await Pattern.find({
             user: req.user.userId
@@ -47,14 +44,11 @@ const getPatterns = async (req, res) => {
         });
 
     } catch (error) {
-        return res.status(500).json({
-            message: 'Server error',
-            error: error.message
-        });
+        next(error); // Pass the error to the error handling middleware
     }
 };
 
-const deletePattern = async (req, res) => {
+const deletePattern = async (req, res, next) => {
     try {
         const pattern = await Pattern.findOneAndDelete({
             _id: req.params.id,
@@ -72,14 +66,11 @@ const deletePattern = async (req, res) => {
         });
 
     } catch (error) {
-        return res.status(500).json({
-            message: 'Server error',
-            error: error.message
-        });
+        next(error); // Pass the error to the error handling middleware
     }
 };
 
-const updatePattern = async (req, res) => {
+const updatePattern = async (req, res, next) => {
     try {
         const { name, regex, description, testString, flags } = req.body;
 
@@ -113,10 +104,8 @@ const updatePattern = async (req, res) => {
         });
 
     } catch (error) {
-        return res.status(500).json({
-            message: 'Server error',
-            error: error.message
-        });
+        next(error); // Pass the error to the error handling middleware
+        
     }
 };
 module.exports = { createPattern, getPatterns, deletePattern, updatePattern };

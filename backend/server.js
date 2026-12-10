@@ -3,9 +3,14 @@ const cors = require('cors');
 const authRoutes = require('./routes/authRoutes');
 const protectedRoutes = require('./routes/protectedRoutes');
 const patternRoutes = require('./routes/patternRoutes');
+const errorMiddleware = require('./middleware/errorMiddleware');
 const app = express();
 app.use(express.json());
-app.use(cors());
+app.use(cors({
+    origin: 'http://localhost:5173',
+    methods: ['GET', 'POST', 'PUT', 'DELETE'],
+    allowedHeaders: ['Content-Type', 'Authorization']
+}));
 
 const connectDB = require('./config/db');
 
@@ -13,6 +18,7 @@ const connectDB = require('./config/db');
 app.use('/api/auth', authRoutes);
 app.use('/api/protected', protectedRoutes);
 app.use('/api/patterns', patternRoutes);
+
 const PORT = 5000;
 
 
@@ -38,7 +44,7 @@ app.post('/api/test', (req, res) => {
         data: receivedData
     });
 });
-
+app.use(errorMiddleware);
 
 const startServer = async () => {
     await connectDB();

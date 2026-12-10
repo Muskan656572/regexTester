@@ -149,8 +149,10 @@ function SavedPatterns() {
         });
     };
     return (
+    <>
+    <Navbar />
     <div className="saved-patterns-page">
-        <Navbar />
+        
         <h1>My Saved Patterns</h1>
 
         {editingPattern && (
@@ -266,6 +268,7 @@ function SavedPatterns() {
             </div>
         )}
     </div>
+    </>
 );
 }
 
