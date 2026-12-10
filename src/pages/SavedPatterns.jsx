@@ -17,7 +17,7 @@ function SavedPatterns() {
                 const token = localStorage.getItem('token');
 
                 const response = await fetch(
-                    'http://localhost:5000/api/patterns',
+                    `${import.meta.env.VITE_API_URL}/api/patterns`,
                     {
                         method: 'GET',
                         headers: {
@@ -58,7 +58,7 @@ function SavedPatterns() {
         const token = localStorage.getItem('token');
 
         const response = await fetch(
-            `http://localhost:5000/api/patterns/${patternId}`,
+            `${import.meta.env.VITE_API_URL}/api/patterns/${patternId}`,
             {
                 method: 'DELETE',
                 headers: {
@@ -96,7 +96,7 @@ function SavedPatterns() {
         const token = localStorage.getItem('token');
         setIsUpdating(true);
         const response = await fetch(
-            `http://localhost:5000/api/patterns/${editingPattern._id}`,
+            `${import.meta.env.VITE_API_URL}/api/patterns/${editingPattern._id}`,
             {
                 method: 'PUT',
                 headers: {
