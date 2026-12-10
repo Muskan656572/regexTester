@@ -16,7 +16,8 @@
   border-bottom: 1px solid #242641;
   background: rgba(9, 12, 30, 0.92);
   position: relative;
-  
+  z-index: 1500;
+  overflow: visible;
 }
 
 .logo {
@@ -90,7 +91,9 @@
 /* Profile Dropdown */
 .profile-dropdown {
     position: relative;
-    
+    flex-shrink: 0;
+    margin-left: auto;
+    z-index: 1501;
 }
 
 .profile-btn {
@@ -122,6 +125,7 @@
     padding: 8px;
     box-shadow: 0 8px 25px rgba(0, 0, 0, 0.35);
     z-index: 1000;
+    z-index: 1502;
 }
 
 .dropdown-menu button {
@@ -246,7 +250,7 @@
     margin-bottom: 18px;
     line-height: 1.5;
 }
-@media (max-width: 480px) {
+/* @media (max-width: 480px) {
   .navbar {
     padding: 10px 12px;
     height: auto;
@@ -326,7 +330,7 @@
   }
 }
 
-/* Small Laptop Only */
+
 @media (min-width: 769px) and (max-width: 1032px) {
   .navbar {
     padding: 0 3%;
@@ -352,4 +356,241 @@
 }
 
   
+} */
+
+
+/* =================================
+   RESPONSIVE NAVBAR
+   Desktop: 1101px to 1400px
+================================= */
+
+@media (min-width: 1101px) and (max-width: 1400px) {
+  .navbar {
+    padding: 0 3%;
+    min-height: 94px;
+    height: auto;
+    gap: 12px;
+  }
+
+  .logo {
+    font-size: 23px;
+    gap: 12px;
+  }
+
+  .logo-symbol {
+    font-size: 36px;
+  }
+
+  .nav-links {
+    gap: clamp(5px, 1vw, 16px);
+    left: 55%;
+  }
+
+  .nav-link {
+    padding: 12px 14px;
+    font-size: 14px;
+    gap: 6px;
+  }
+
+  .profile-btn {
+    margin-left: 12px;
+    padding: 10px 13px;
+  }
+
+  .logout-btn {
+    margin-left: auto;
+  }
+}
+
+/* =================================
+   LAPTOP AND TABLET
+   769px to 1100px
+================================= */
+
+@media (min-width: 769px) and (max-width: 1100px) {
+  .navbar {
+    height: auto;
+    min-height: 85px;
+    padding: 14px 3%;
+    flex-wrap: wrap;
+    gap: 14px;
+  }
+
+  .logo {
+    font-size: 22px;
+    gap: 10px;
+  }
+
+  .logo-symbol {
+    font-size: 34px;
+  }
+
+  .nav-links {
+    position: static;
+    transform: none;
+    order: 3;
+    flex-basis: 100%;
+    width: 100%;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .nav-link {
+    padding: 10px 13px;
+    font-size: 13px;
+    gap: 6px;
+  }
+
+  .profile-btn {
+    margin-left: 0;
+    padding: 10px 13px;
+    font-size: 13px;
+  }
+
+  .logout-btn {
+    margin-left: auto;
+  }
+}
+
+/* =================================
+   MOBILE
+   481px to 768px
+================================= */
+
+@media (min-width: 481px) and (max-width: 768px) {
+  .navbar {
+    height: auto;
+    padding: 12px 3%;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .logo {
+    font-size: 20px;
+    gap: 8px;
+  }
+
+  .logo-symbol {
+    font-size: 30px;
+  }
+
+  .nav-links {
+    position: static;
+    transform: none;
+    order: 3;
+    flex-basis: 100%;
+    width: 100%;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .nav-link {
+    padding: 9px 11px;
+    font-size: 12px;
+    gap: 5px;
+  }
+
+  .nav-link svg {
+    width: 14px;
+    height: 14px;
+  }
+
+  .profile-btn {
+    margin-left: 0;
+    padding: 9px 12px;
+    font-size: 12px;
+  }
+
+  .logout-btn {
+    margin-left: auto;
+    padding: 9px 12px;
+    font-size: 12px;
+  }
+}
+
+/* =================================
+   SMALL MOBILE
+   480px and below
+================================= */
+
+@media (max-width: 480px) {
+  .navbar {
+    height: auto;
+    padding: 12px 10px;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .logo {
+    font-size: 17px;
+    gap: 6px;
+  }
+
+  .logo-symbol {
+    font-size: 27px;
+  }
+
+  .nav-links {
+    position: static;
+    transform: none;
+    order: 3;
+    flex-basis: 100%;
+    width: 100%;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 4px;
+  }
+
+  .nav-link {
+    padding: 8px 9px;
+    font-size: 11px;
+    gap: 4px;
+  }
+
+  .nav-link svg {
+    width: 13px;
+    height: 13px;
+  }
+
+  .profile-btn {
+    margin-left: 0;
+    padding: 8px 10px;
+    font-size: 11px;
+  }
+
+  .logout-btn {
+    margin-left: auto;
+    padding: 8px 10px;
+    font-size: 11px;
+  }
+
+  .saved-pattern-link {
+    padding: 8px 9px;
+    min-width: 0;
+  }
+
+  .delete-modal {
+    padding: 22px 18px;
+  }
+
+  .delete-modal h2 {
+    font-size: 20px;
+  }
+
+  .delete-modal-actions {
+    flex-wrap: wrap;
+  }
+}
+
+/* Prevent accidental horizontal overflow */
+
+.navbar,
+.navbar * {
+  box-sizing: border-box;
+}
+
+.nav-links {
+  min-width: 0;
 }

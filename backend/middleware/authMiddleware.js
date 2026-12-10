@@ -22,7 +22,15 @@ const authMiddleware = async (req, res, next) => {
         }
 
         // Extract actual token
-        const actualToken = token.split(' ')[1];
+        const parts = token.trim().split(/\s+/);
+
+        if (parts.length !== 2 || !parts[1]) {
+            return res.status(401).json({
+                message: 'Invalid token format!'
+            });
+        }
+
+        const actualToken = parts[1];
 
         // Verify JWT token
         const decoded = jwt.verify(

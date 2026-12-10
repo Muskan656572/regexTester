@@ -3,7 +3,7 @@ import React from 'react';
 
 function HighlightedText({ text, regexPattern, flags }) {
   if (!regexPattern || !text) {
-    return <>{text}</>;
+    return <div className="highlighted-text">{text}</div>;
   }
 
   try {
@@ -34,7 +34,7 @@ function HighlightedText({ text, regexPattern, flags }) {
     return <div className="highlighted-text">{parts}</div>;
 
   } catch {
-    return <>{text}</>;
+    return <div className="highlighted-text">{text}</div>;
   }
 }
 

@@ -47,6 +47,10 @@ app.post('/api/test', (req, res) => {
 app.use(errorMiddleware);
 
 const startServer = async () => {
+    if (!process.env.JWT_SECRET) {
+        console.error('JWT_SECRET is missing in environment variables!');
+        process.exit(1);
+    }
     await connectDB();
 
     app.listen(PORT, () => {

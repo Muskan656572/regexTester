@@ -243,26 +243,30 @@ function SavedPatterns() {
                         <p>{pattern.testString}</p>
 
 
-                        <button
-                            className="edit-pattern-btn"
-                            onClick={() => setEditingPattern(pattern)}
-                        >
-                            Edit
-                        </button>
+                        
+                        <div className="pattern-actions">
+                            <button
+                                className="edit-pattern-btn"
+                                onClick={() => setEditingPattern(pattern)}
+                            >
+                                Edit
+                            </button>
 
-                        <button
-                            className="delete-pattern-btn"
-                            onClick={() => handleDelete(pattern._id)}
-                        >
-                            Delete
-                        </button>
+                            <button
+                                className="delete-pattern-btn"
+                                onClick={() => handleDelete(pattern._id)}
+                            >
+                                Delete
+                            </button>
 
-                        <button
-                            className="use-pattern-btn"
-                            onClick={() => handleUsePattern(pattern)}
-                        >
-                            Use Pattern
-                        </button>
+                            <button
+                                className="use-pattern-btn"
+                                onClick={() => handleUsePattern(pattern)}
+                            >
+                                Use Pattern
+                            </button>
+                        </div>
+
                     </div>
                 ))}
             </div>
