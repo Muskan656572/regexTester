@@ -9,25 +9,38 @@ const patternSchema = new Schema({
     name: {
         type: String,
         required: true,
-        trim: true
+        trim: true,
+        minlength: [2, 'Pattern name must be at least 2 characters long!']
     },
     flags: {
-        type: [String],
-        default: []
+        type: [{
+            type: String,
+            enum: ['g', 'i', 'm', 's', 'u']
+        }],
+        default: [],
+        validate: {
+            validator: function (flags) {
+                return new Set(flags).size === flags.length;
+            },
+            message: 'Duplicate regex flags are not allowed!'
+        }
     },
     regex: {
         type: String,
         required: true,
-        trim: true
+        trim: true,
+        minlength: [1, 'Regex pattern cannot be empty!']
     },
     description: {
         type: String,
         default: '',
-        trim: true
+        trim: true,
+        maxlength: [500, 'Description cannot exceed 500 characters!']
     },
     testString: {
         type: String,
-        default: ''
+        default: '',
+        maxlength: [10000, 'Test string cannot exceed 10000 characters!']
     }
 }, {
     timestamps: true

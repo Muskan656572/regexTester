@@ -6,7 +6,7 @@ const errorMiddleware = (err, req, res, next) => {
         return next(err);
     }
 
-    const statusCode = err.status || err.statusCode || 500;
+    const statusCode = err.status || err.statusCode || (err.name === 'ValidationError' ? 400 : 500);
 
     res.status(statusCode).json({
         success: false,

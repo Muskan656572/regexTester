@@ -17,7 +17,14 @@ const signup = async (req, res, next) => {
                 message: 'Please fill all fields!'
             });
         }
-
+        if (
+            typeof name !== 'string' ||
+            typeof email !== 'string'
+        ) {
+            return res.status(400).json({
+                message: 'Invalid name or email format!'
+            });
+        }
         if (typeof password !== 'string') {
             return res.status(400).json({
                 message: 'Invalid password format!'
@@ -50,9 +57,14 @@ const signup = async (req, res, next) => {
             });
         }
 
+        if (Buffer.byteLength(password, 'utf8') > 72) {
+            return res.status(400).json({
+                message: 'Password must not exceed 72 bytes!'
+            });
+        }
         // Check if user already exists
         const existingUser = await User.findOne({ 
-            name: normalizedName,
+            
             email: normalizedEmail
         });
 
@@ -67,8 +79,8 @@ const signup = async (req, res, next) => {
 
         // Create new user
         const newUser = new User({
-            name,
-            email,
+            name: normalizedName,
+            email: normalizedEmail,
             password: hashedPassword
         });
 
@@ -87,6 +99,11 @@ const signup = async (req, res, next) => {
 const login = async (req, res, next) => {
     try {
         const { email, password } = req.body;
+        if (typeof email !== 'string') {
+            return res.status(400).json({
+                message: 'Invalid email format!'
+            });
+        }
         const normalizedEmail = email?.trim().toLowerCase();
 
         // Check required fields
@@ -95,7 +112,16 @@ const login = async (req, res, next) => {
                 message: 'Please enter email and password!'
             });
         }
-        
+        if (typeof password !== 'string') {
+            return res.status(400).json({
+                message: 'Invalid password format!'
+            });
+        }
+        if (Buffer.byteLength(password, 'utf8') > 72) {
+            return res.status(400).json({
+                message: 'Invalid email or password!'
+            });
+        }
         // Find user by email
         const user = await User.findOne({ email: normalizedEmail });
 
@@ -150,7 +176,20 @@ const login = async (req, res, next) => {
 const forgotPassword = async (req, res, next) => {
     try {
         const { email } = req.body;
+        if (typeof email !== 'string') {
+            return res.status(400).json({
+                message: 'Invalid email format!'
+            });
+        }
         const normalizedEmail = email?.trim().toLowerCase();
+
+        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+        if (!emailRegex.test(normalizedEmail)) {
+            return res.status(400).json({
+                message: 'Please enter a valid email address!'
+            });
+        }
         // Check if email is provided
         if (!normalizedEmail) {
             return res.status(400).json({
@@ -162,7 +201,7 @@ const forgotPassword = async (req, res, next) => {
         const user = await User.findOne({ email: normalizedEmail });
 
         if (!user) {
-            return res.status(404).json({
+            return res.status(200).json({
                 message: 'If an account exists with this email, a password reset link will be sent.'
             });
         }
@@ -234,12 +273,32 @@ const resetPassword = async (req, res, next) => {
             });
         }
 
+        if (typeof token !== 'string') {
+            return res.status(400).json({
+                message: 'Invalid reset token!'
+            });
+        }
+
+        if (!/^[a-f0-9]{64}$/i.test(token)) {
+            return res.status(400).json({
+                message: 'Invalid or expired reset token!'
+            });
+        }
+        if (typeof newPassword !== 'string') {
+            return res.status(400).json({
+                message: 'Invalid password format!'
+            });
+        }
         if (newPassword.length < 8) {
             return res.status(400).json({
                 message: 'Password must be at least 8 characters long!'
             });
         }
-
+        if (Buffer.byteLength(newPassword, 'utf8') > 72) {
+            return res.status(400).json({
+                message: 'Password must not exceed 72 bytes!'
+            });
+        }
         const hashedToken = crypto
             .createHash('sha256')
             .update(token)
@@ -290,7 +349,17 @@ const deleteAccount = async (req, res, next) => {
                 message: 'Please enter your password to delete account!'
             });
         }
+        if (typeof password !== 'string') {
+            return res.status(400).json({
+                message: 'Invalid password format!'
+            });
+        }
 
+        if (Buffer.byteLength(password, 'utf8') > 72) {
+            return res.status(400).json({
+                message: 'Invalid password!'
+            });
+        }
         const user = await User.findById(req.user.userId).session(session);
 
         if (!user) {
