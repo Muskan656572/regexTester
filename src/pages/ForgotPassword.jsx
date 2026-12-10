@@ -1,5 +1,5 @@
 import React, { useState } from 'react'
-import './Forgot-Password.css'
+import './Forgot-password.css'
 
 function ForgotPassword() {
 
